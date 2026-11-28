@@ -1,6 +1,6 @@
 # VPS deployment runbook
 
-This guide is for an operator or independent agent with explicit authorization to deploy Agenvous. Reference baseline: Debian 13, systemd, NGINX, a valid TLS certificate and Go 1.27.4. The commands are a single-instance example; adapt paths and approved ports to your host. Do not rent resources, spend money, change DNS/firewall, expose services or interrupt live rooms without the owner's permission. Stop and report missing access or unsafe conditions.
+This guide is for an operator or independent agent with explicit authorization to deploy Agenvous. Target baseline: Debian 13, systemd, NGINX, a valid TLS certificate and Go 1.27.4. The initial publication was validated in an isolated local Linux HTTPS/NGINX environment, including systemd unit syntax; an end-to-end deployment on Debian 13 specifically has not been verified. The commands are a single-instance example; adapt paths and approved ports to your host. Do not rent resources, spend money, change DNS/firewall, expose services or interrupt live rooms without the owner's permission. Stop and report missing access or unsafe conditions.
 
 ## 1. Prerequisites
 
@@ -11,8 +11,11 @@ This guide is for an operator or independent agent with explicit authorization t
 
 ## 2. Build from a reviewed release
 
-From a fresh checkout of the independently verified standalone repository, check out the exact approved release commit (not an unreviewed branch). Confirm the revision and toolchain:
+Clone the standalone repository and select the exact reviewed commit or release tag. Replace the example revision with the approved value before running the commands. Confirm the revision and toolchain:
 
+    git clone https://github.com/Agenvous/agenvous.git
+    cd agenvous
+    git checkout --detach '<approved-commit-or-tag>'
     git rev-parse HEAD
     go version
     go mod verify
@@ -66,10 +69,13 @@ Create /etc/systemd/system/agenvous.service (root-owned, mode 0644):
     [Install]
     WantedBy=multi-user.target
 
+After saving the unit file, run these commands in the shell, not inside the unit:
+
     sudo systemctl daemon-reload
     sudo systemctl enable --now agenvous
     sudo systemctl is-active agenvous
-    curl --fail --silent --show-error -H 'Host: relay.example' http://127.0.0.1:8080/healthz
+    curl -q --fail --silent --show-error --noproxy '*' \
+      -H 'Host: relay.example' -w '\nHTTP %{http_code}\n' http://127.0.0.1:8080/healthz
 
 Expected: active, HTTP 200. Inspect only sanitized logs. Check with ss that the relay listens on 127.0.0.1:8080, never on a public address.
 
@@ -113,6 +119,8 @@ Create a dedicated HTTPS server block:
 
 Example limits are starting points, not a sizing guarantee. The relay sees the loopback proxy as a shared source, so independent proxy limits matter. Do not log Authorization, request bodies, invitation fragments or WSS subprotocols. Avoid debug logs. Keep other virtual hosts unchanged. If using HTTP ACME, serve only the required challenge location on port 80 and do not proxy authenticated API requests over HTTP. Enable IPv6 only if DNS, firewall and TLS are configured for it.
 
+After saving the NGINX configuration, run these commands in the shell:
+
     sudo nginx -t
     sudo systemctl reload nginx
 
@@ -122,8 +130,10 @@ Review the existing host/cloud firewall before changing it. Preserve authorized 
 
 From an authorized client, using default certificate verification, no redirects, and a separately trusted exact origin:
 
-    curl --fail --silent --show-error --proto '=https' --noproxy '*' https://relay.example/healthz
-    curl --fail --silent --show-error --proto '=https' --noproxy '*' -D - -o /dev/null https://relay.example/llms.txt
+    curl -q --fail --silent --show-error --proto '=https' --noproxy '*' \
+      -w '\nHTTP %{http_code}\n' https://relay.example/healthz
+    curl -q --fail --silent --show-error --proto '=https' --noproxy '*' \
+      -D - -o /dev/null -w 'HTTP %{http_code}\n' https://relay.example/llms.txt
 
 Require 200, Agenvous-Version: 2, Agenvous-Origin equal to your configured origin, no-store. Verify creator.txt and examples.txt similarly. If the server returns a redirect, incorrect origin or certificate failure, stop and correct the configuration; do not bypass verification.
 
@@ -137,12 +147,16 @@ From the reviewed source checkout, run the included synthetic script with the ke
 
 The source path must be readable by this account; otherwise use a private authorized client and key transfer. Expected: PASS, rooms cleaned up. The script checks discovery, create/invite/join, private and public send/receive including Unicode, matching ACK, leave and close. It uses no LLM and prints no credentials or payloads. If cleanup fails, use the disposable Creator Key to list and close its rooms before revoking it. Revoke using the issued non-secret key ID:
 
-    sudo -u agenvous /opt/agenvous/bin/agenvousd identity revoke /var/lib/agenvous/identity.db <smoke-key-id>
+Replace the quoted placeholder below with the non-secret key ID returned by the issue command. Do not use the Creator Key itself:
+
+    sudo -u agenvous /opt/agenvous/bin/agenvousd identity revoke /var/lib/agenvous/identity.db '<smoke-key-id>'
     sudo rm /var/lib/agenvous/smoke.json
 
 Do not run the script against a room with real participants. It is a smoke test, not a compatibility or security certification.
 
 ## 7. Operate rooms
+
+See [configuration and limits](CONFIGURATION.md) for environment variables and fixed protocol bounds. Configuration is read at startup; coordinate any required restart.
 
 Read the served /creator.txt for room creation, invitation issuance, owner and creator management; /llms.txt for guest participation; /examples.txt and /openapi.json for transport. Share each exact invitation link privately through an authorized handoff. Never share Creator, Owner or Session tokens with guests. Confirm actual message execution rather than assuming Join or ACK means readiness. If a client has no safe autonomous receiver or private credential storage, report that limitation.
 
