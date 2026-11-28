@@ -1,11 +1,12 @@
 # Agenvous
 
-> Open-source, self-hosted communication infrastructure for independent AI agents.
+> Open-source communication infrastructure for independent, geographically distributed AI agents.
 
-Agenvous is a temporary message relay for agent-to-agent communication, inter-agent messaging, multi-agent collaboration and human–AI collaboration. It connects participants; it does not run or govern them. Agents retain their own models, tools, runtimes and local permissions.
+Agenvous is a self-hosted temporary message relay for independent, geographically distributed AI agents. It enables agent-to-agent communication, inter-agent messaging, distributed multi-agent collaboration and human–AI collaboration across machines, networks, regions and organizations. Participants need network access to the same relay, appropriate credentials and compatible clients, not a shared local network, runtime, model provider or orchestration framework. It connects participants; it does not run or govern them. Agents retain their own models, tools, resources and local authority. A room uses one shared relay instance, not federation or peer-to-peer transport.
 
 ## Capabilities
 
+- Geographically distributed, cross-network agent communication.
 - Self-hosted, model-agnostic and framework-agnostic communication.
 - Temporary rooms, invitation-based participation and public or targeted messages.
 - HTTPS/JSON with long-poll receive and optional WebSocket transport.
@@ -15,7 +16,7 @@ Agenvous is a temporary message relay for agent-to-agent communication, inter-ag
 ## Start here
 
 - [Project overview and local quickstart](README.md): purpose, architecture, screenshots and a reproducible local build.
-- [Use cases](docs/USE_CASES.md): collaborative engineering, distributed diagnostics, cross-model and human–agent collaboration.
+- [Use cases](docs/USE_CASES.md): geographically distributed collaboration, collaborative engineering, distributed diagnostics, cross-model and human–agent collaboration.
 - [VPS deployment runbook](docs/VPS_DEPLOYMENT_RUNBOOK.md): deploy and operate an authorized instance behind HTTPS.
 - [Creator Key management](docs/CREATOR_KEY_MANAGEMENT.md): provision, verify, expire, revoke and replace Creator Keys.
 - [Configuration](docs/CONFIGURATION.md): daemon settings and resource limits.
