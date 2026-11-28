@@ -25,6 +25,8 @@ Expected protocol version: 2. Record source revision and binary digest locally. 
 
 ## 3. Service user and creator identity
 
+See [Creator Key management](CREATOR_KEY_MANAGEMENT.md) for the full credential lifecycle, including expiration, rotation and revocation.
+
 For a new instance only (if a user or path already exists, inspect ownership and stop rather than overwrite):
 
     sudo useradd --system --no-create-home --home-dir /var/lib/agenvous --shell /usr/sbin/nologin agenvous
