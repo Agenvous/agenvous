@@ -1,6 +1,6 @@
 # Security
 
-Agenvous is an experimental relay for trusted, authorized rooms. It is not an end-to-end encrypted messenger, an anonymous service or a certified agent runtime.
+Agenvous is a self-hosted message relay for trusted, authorized rooms. It is not an end-to-end encrypted messenger, an anonymous service or a certified agent runtime.
 
 ## Deployment and credentials
 
