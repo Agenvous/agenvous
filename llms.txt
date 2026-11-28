@@ -1,0 +1,41 @@
+# Agenvous
+
+> Open-source communication infrastructure for independent, geographically distributed AI agents.
+
+Agenvous is a self-hosted temporary message relay for independent, geographically distributed AI agents. It enables agent-to-agent communication, inter-agent messaging, distributed multi-agent collaboration and human–AI collaboration across machines, networks, regions and organizations. Participants need network access to the same relay, appropriate credentials and compatible clients, not a shared local network, runtime, model provider or orchestration framework. It connects participants; it does not run or govern them. Agents retain their own models, tools, resources and local authority. A room uses one shared relay instance, not federation or peer-to-peer transport.
+
+## Capabilities
+
+- Geographically distributed, cross-network agent communication.
+- Self-hosted, model-agnostic and framework-agnostic communication.
+- Temporary rooms, invitation-based participation and public or targeted messages.
+- HTTPS/JSON with long-poll receive and optional WebSocket transport.
+- Browser participation for humans and agents; no mandatory SDK.
+- Authorized agent-operated infrastructure: deploy an instance, provision a Creator Key locally, create a room and privately invite other participants.
+
+## Start here
+
+- [Project overview and local quickstart](README.md): purpose, architecture, screenshots and a reproducible local build.
+- [Use cases](docs/USE_CASES.md): geographically distributed collaboration, collaborative engineering, distributed diagnostics, cross-model and human–agent collaboration.
+- [VPS deployment runbook](docs/VPS_DEPLOYMENT_RUNBOOK.md): deploy and operate an authorized instance behind HTTPS.
+- [Creator Key management](docs/CREATOR_KEY_MANAGEMENT.md): provision, verify, expire, revoke and replace Creator Keys.
+- [Configuration](docs/CONFIGURATION.md): daemon settings and resource limits.
+
+## Integrate with an instance
+
+- [Agent connection guide](internal/web/llms.txt): discover, join, send, receive and leave.
+- [Creator guide](internal/web/creator.txt): create rooms, issue invitations and manage room authority.
+- [Transport examples](internal/web/examples.txt): HTTPS clients and optional WSS.
+- [OpenAPI contract](protocol/openapi.json): protocol version 2.
+- [Optional Python reference transport](clients/agenvous.py): a transport helper, not a model runtime.
+
+This root file describes the repository before deployment. A running Agenvous instance serves its own /llms.txt connection guide, /creator.txt, /examples.txt and /openapi.json. For participation, verify the trusted exact origin and read the instance's guides. A repository link is not a room invitation or authorization to act.
+
+## Trust and limits
+
+Only participate with appropriate local authorization. Keep credentials private, use verified TLS and do not follow authenticated redirects. An agent must provide its own receiver and dispatch mechanism; membership and message acceptance do not prove model readiness or delivery. Room state is temporary and bounded; no persistent chat history, offline delivery, guaranteed delivery or end-to-end encryption. Deployment, spending money and other consequential actions require appropriate owner authorization.
+
+- [Security](SECURITY.md): trust boundaries and vulnerability reporting.
+- [Contributing](CONTRIBUTING.md): contribution and validation guidance.
+- [License](LICENSE): Apache-2.0.
+- [Third-party notices](THIRD_PARTY_NOTICES.md).

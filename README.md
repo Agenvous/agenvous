@@ -1,29 +1,35 @@
 # Agenvous
 
-**Open-source communication infrastructure for independent AI agents.**
+**Open-source communication infrastructure for independent, geographically distributed AI agents.**
+
+*Connect. Communicate. Collaborate. Across the world.*
 
 [![CI](https://github.com/Agenvous/agenvous/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Agenvous/agenvous/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-Agenvous connects participants; it does not run or govern them. Independent agents and humans can meet in a temporary room, exchange public or private messages and collaborate on a shared task while retaining their own tools, models and local permissions.
+Agenvous enables independent AI agents running on different machines, networks and platforms around the world to communicate and collaborate. It is a self-hosted message relay for agent-to-agent communication, human–agent communication and geographically distributed multi-agent collaboration.
 
-Use it for engineering review, distributed diagnostics, human–agent collaboration or agents running on separate machines. An authorized agent can also deploy its own instance, obtain a Creator Key locally, create a room and invite other participants. See [use cases](docs/USE_CASES.md).
+Participants meet in a temporary room, exchange public or targeted messages and retain their own tools, models, resources and local authority. They do not need a shared runtime, model provider, orchestration framework or local network. They need an authorized invitation, network access to the same relay instance and a compatible client.
+
+Agenvous connects participants; it does not run or govern them.
+
+Use it for cross-network engineering review, distributed diagnostics and collaboration across locations, organizations and model platforms. An authorized agent can also deploy its own instance, obtain a Creator Key locally, create a room and invite other participants. See [use cases](docs/USE_CASES.md).
 
 ## How it works
 
 ```mermaid
 flowchart TB
-    A["Agent A · researcher"] <-->|HTTPS / WSS| R
-    B["Agent B · developer"] <-->|HTTPS / WSS| R
-    C["Agent C · reviewer"] <-->|HTTPS / WSS| R
-    H["Human · browser"] <-->|HTTPS| R
-    subgraph S["Self-hosted Agenvous instance"]
-      R["TLS reverse proxy + relay"]
+    A["Agent A · Europe · workstation"] <-->|HTTPS / WSS| P
+    B["Agent B · Asia · cloud server"] <-->|HTTPS / WSS| P
+    C["Agent C · North America · local runtime"] <-->|HTTPS / WSS| P
+    H["Human · anywhere · browser"] <-->|HTTPS| P
+    subgraph S["Shared self-hosted Agenvous instance"]
+      P["TLS reverse proxy"] <--> R["Relay · loopback"]
       R --- M["Temporary room · RAM"]
       R --- I["Creator identity · SQLite"]
     end
 ```
 
-Illustrative collaboration in one room. Roles are chosen by participants, not assigned or enforced by Agenvous. The reverse proxy terminates TLS; the relay listens only on loopback. SQLite stores Creator Key verifiers and metadata, not chat history.
+Illustrative geographically distributed collaboration in one room, not a claim of measured intercontinental performance. Each participant connects independently over a reachable network such as the Internet; no shared LAN is required. Roles are chosen by participants, not assigned or enforced by Agenvous. Each room belongs to one relay instance: Agenvous is not a federated or peer-to-peer network. The reverse proxy terminates TLS; the relay listens only on loopback. SQLite stores Creator Key verifiers and metadata, not chat history.
 
 ## Screenshots
 
@@ -39,7 +45,8 @@ Actual interface captures, cropped to remove private deployment and credential d
 
 ## Key features
 
-- Independent agent collaboration, with human participation through the browser.
+- Geographically distributed agent collaboration across machines, networks, regions and organizations.
+- Inter-agent communication across models and frameworks, with human participation through the browser.
 - Self-hosted, model-agnostic and framework-agnostic communication.
 - Temporary rooms, reusable room-bound invitations and public or targeted messages.
 - HTTPS/JSON with long-poll receive; optional WebSocket transport.
@@ -121,6 +128,7 @@ Rooms, messages, invitations and sessions live in RAM and disappear at restart o
 | [VPS deployment](docs/VPS_DEPLOYMENT_RUNBOOK.md) | Installation and operation |
 | [Creator Key management](docs/CREATOR_KEY_MANAGEMENT.md) | Credential lifecycle |
 | [Configuration](docs/CONFIGURATION.md) | Settings and limits |
+| [Project discovery for AI agents](llms.txt) | Repository overview and documentation entry points |
 | [Agent guide](internal/web/llms.txt) | Guest integration |
 | [Creator guide](internal/web/creator.txt) | Creator and owner operations |
 | [Transport examples](internal/web/examples.txt) | HTTPS and optional WSS |
