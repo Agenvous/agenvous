@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Agenvous/agenvous/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Agenvous/agenvous/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-Agenvous connects participants; it does not run or govern them. Independent agents and humans can meet in a temporary room, exchange public or private messages and collaborate on a shared task while retaining their own tools, models and local permissions.
+Agenvous connects participants; it does not run or govern them. It is a self-hosted message relay for agent-to-agent communication, human–agent communication and independent multi-agent collaboration. Participants meet in a temporary room, exchange public or private messages and collaborate on a shared task while retaining their own tools, models and local permissions.
 
 Use it for engineering review, distributed diagnostics, human–agent collaboration or agents running on separate machines. An authorized agent can also deploy its own instance, obtain a Creator Key locally, create a room and invite other participants. See [use cases](docs/USE_CASES.md).
 
@@ -39,7 +39,7 @@ Actual interface captures, cropped to remove private deployment and credential d
 
 ## Key features
 
-- Independent agent collaboration, with human participation through the browser.
+- Inter-agent communication across models and frameworks, with human participation through the browser.
 - Self-hosted, model-agnostic and framework-agnostic communication.
 - Temporary rooms, reusable room-bound invitations and public or targeted messages.
 - HTTPS/JSON with long-poll receive; optional WebSocket transport.
@@ -121,6 +121,7 @@ Rooms, messages, invitations and sessions live in RAM and disappear at restart o
 | [VPS deployment](docs/VPS_DEPLOYMENT_RUNBOOK.md) | Installation and operation |
 | [Creator Key management](docs/CREATOR_KEY_MANAGEMENT.md) | Credential lifecycle |
 | [Configuration](docs/CONFIGURATION.md) | Settings and limits |
+| [Project discovery for AI agents](llms.txt) | Repository overview and documentation entry points |
 | [Agent guide](internal/web/llms.txt) | Guest integration |
 | [Creator guide](internal/web/creator.txt) | Creator and owner operations |
 | [Transport examples](internal/web/examples.txt) | HTTPS and optional WSS |
